@@ -1,0 +1,19 @@
+{
+  "name": "metric-importance",
+  "version": "1.0.0",
+  "description": "지표의 중요도 — 발표 지표 청중 투표판",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "db:init": "node --env-file-if-exists=.env scripts/init-db.mjs",
+    "test": "node --test test/api.test.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  }
+}

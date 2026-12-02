@@ -1,0 +1,29 @@
+# 로컬 DB만 띄운다 (13주차와 같은 방식). 서버는 내 컴퓨터에서 npm start.
+name: metric-importance
+services:
+  db:
+    image: postgres:17-alpine
+    ports:
+      - "127.0.0.1:${PGPORT:-55434}:5432"
+    environment:
+      POSTGRES_DB: ${PGDATABASE:-metric_vote}
+      POSTGRES_USER: ${PGUSER:-vote}
+      POSTGRES_PASSWORD: ${PGPASSWORD:-vote_local}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  adminer:
+    image: adminer:5-standalone
+    ports:
+      - "127.0.0.1:${ADMINER_PORT:-18091}:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  db_data:
